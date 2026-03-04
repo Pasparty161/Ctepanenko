@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Great+Vibes&display=swap');
+
+/* Основные настройки страницы */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #fbc7d1 0%, #ff9a9e 100%);
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Контейнер для основного контента */
+body::before {
+    content: "🌸";
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 40px;
+    opacity: 0.3;
+    animation: float 3s ease-in-out infinite;
+    z-index: 1;
+}
+
+body::after {
+    content: "🌷";
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 50px;
+    opacity: 0.3;
+    animation: float 4s ease-in-out infinite;
+    z-index: 1;
+}
+
+/* Заголовок */
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: #fff;
+    text-shadow: 3px 3px 0 rgba(255, 105, 180, 0.5);
+    margin-bottom: 30px;
+    animation: fadeInDown 1s ease;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Стили для формы */
+input, select, button {
+    width: 300px;
+    padding: 15px 20px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 10;
+}
+
+input {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid transparent;
+}
+
+input:focus {
+    outline: none;
+    border-color: #ff1493;
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(255, 20, 147, 0.3);
+}
+
+select {
+    background: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff1493' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 15px;
+}
+
+select:hover {
+    background-color: #fff;
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.3);
+}
+
+/* Кнопка */
+button {
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+    background: linear-gradient(45deg, #ff69b4, #ff1493);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Блок с поздравлением */
+#output {
+    width: 300px;
+    min-height: 100px;
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: center;
+    color: #333;
+    position: relative;
+    animation: slideUp 0.5s ease;
+    border: 2px solid #fff;
+    z-index: 10;
+}
+
+/* Украшение для блока с поздравлением */
+#output::before {
+    content: "💐";
+    font-size: 30px;
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff69b4;
+    border-radius: 50%;
+    padding: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== ИСПРАВЛЕННЫЕ СТИЛИ ДЛЯ КОНФЕТТИ ===== */
+.confetti {
+    position: fixed;
+    top: -20px; /* Важно! Начинаем за верхней границей экрана */
+    width: 12px;
+    height: 12px;
+    background: #ff69b4;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    /* Используем правильную анимацию падения */
+    animation: confetti-fall linear forwards;
+    /* Добавляем небольшой поворот для красивости */
+    transform: rotate(45deg);
+}
+
+/* Разные цвета для конфетти */
+.confetti:nth-child(3n) {
+    background: #ffd700;
+    width: 14px;
+    height: 14px;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Разная форма */
+}
+
+.confetti:nth-child(3n+1) {
+    background: #ff1493;
+    width: 10px;
+    height: 10px;
+    border-radius: 50% 50% 30% 70% / 60% 30% 70% 40%;
+}
+
+.confetti:nth-child(3n+2) {
+    background: #ffa500;
+    width: 16px;
+    height: 16px;
+    border-radius: 30% 70% 50% 50% / 50% 50% 70% 30%;
+}
+
+/* Дополнительные цвета */
+.confetti:nth-child(5n) {
+    background: #00ffff;
+    opacity: 0.8;
+}
+
+.confetti:nth-child(5n+3) {
+    background: #ff00ff;
+    opacity: 0.7;
+}
+
+/* Анимация падения сверху */
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg); /* Падаем вниз на всю высоту экрана */
+        opacity: 0.8;
+    }
+}
+
+/* Анимации для цветов */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 3rem;
+    }
+    
+    input, select, button, #output {
+        width: 280px;
+    }
+    
+    body::before {
+        font-size: 30px;
+    }
+    
+    body::after {
+        font-size: 40px;
+    }
+}
+
+/* Стили для placeholder */
+::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Стили для выделения текста */
+::selection {
+    background: #ff69b4;
+    color: white;
+}
